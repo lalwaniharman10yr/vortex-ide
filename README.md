@@ -18,10 +18,21 @@ I started building Vortex around age 10 because I wanted to understand how progr
 
 To run Vortex on your computer, you need **both** the IDE executable and the core library file:
 
-1. Download **`Vortex IDE.exe`** from the `dist/` folder (or from the [website]([https://lalwaniharman10yr.github.io/vortex-ide/])).
+1. Download **`Vortex IDE.exe`** from the `dist/` folder (or from the [website](https://lalwaniharman10yr.github.io/vortex-ide/)).
 2. Download **`mylib.py`** from the main repository folder.
 3. **Important:** Place both `Vortex IDE.exe` and `mylib.py` inside the **same folder** on your computer.
 4. Double-click **`Vortex IDE.exe`** to launch the shell and start coding!
+
+---
+
+## Example Code
+
+Here is a quick look at what Vortex syntax looks like:
+
+```text
+# Replace this with a real Vortex snippet!
+print "Hello, World!"
+```
 
 ---
 
