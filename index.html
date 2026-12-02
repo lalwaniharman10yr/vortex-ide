@@ -3,288 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vortex IDE — Official Download</title>
+    <title>Vortex IDE V2 — Beginner-Friendly Programming Language</title>
     <style>
         :root {
-            --bg: #0f172a;
-            --card: #1e293b;
+            --bg: #0b1120;
+            --card: #131c31;
+            --border: #1e293b;
             --accent: #38bdf8;
-            --accent-hover: #0284c7;
+            --accent-hover: #0ea5e9;
+            --green: #22c55e;
+            --pink: #f472b6;
             --text: #f8fafc;
             --muted: #94a3b8;
-            --green: #4ade80;
-            --amber: #fbbf24;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
             color: var(--text);
             line-height: 1.6;
         }
         header {
+            background: radial-gradient(circle at top, #172554 0%, var(--bg) 70%);
             text-align: center;
-            padding: 60px 20px 30px;
-            max-width: 800px;
-            margin: 0 auto;
+            padding: 65px 20px 50px;
+            border-bottom: 1px solid var(--border);
         }
         .badge {
             display: inline-block;
             background: rgba(56, 189, 248, 0.15);
             color: var(--accent);
-            padding: 4px 14px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 5px 14px;
             border-radius: 999px;
             font-size: 0.85rem;
-            font-weight: bold;
+            font-weight: 600;
             margin-bottom: 16px;
-            border: 1px solid rgba(56, 189, 248, 0.3);
         }
-        h1 { font-size: 3rem; margin-bottom: 12px; letter-spacing: -1px; }
-        header p { color: var(--muted); font-size: 1.15rem; }
-
-        .container { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
-
-        /* Setup Banner */
-        .setup-banner {
-            background: rgba(251, 191, 36, 0.12);
-            border: 1px solid rgba(251, 191, 36, 0.4);
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 35px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font-size: 0.95rem;
-        }
-        .setup-banner strong { color: var(--amber); }
-
-        /* Interactive Terminal */
-        .terminal-window {
-            background: #090d16;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-            margin-bottom: 50px;
-        }
-        .terminal-header {
-            background: #1e293b;
-            padding: 10px 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #334155;
-        }
-        .dot { width: 12px; height: 12px; border-radius: 50%; }
-        .red { background: #ef4444; }
-        .yellow { background: #eab308; }
-        .green { background: #22c55e; }
-        .terminal-title { margin-left: 10px; font-size: 0.85rem; color: var(--muted); font-family: monospace; }
-        
-        .terminal-body {
-            padding: 20px;
-            font-family: 'Courier New', Courier, monospace;
-            height: 240px;
-            overflow-y: auto;
-            font-size: 0.95rem;
-        }
-        .output-line { margin-bottom: 6px; white-space: pre-wrap; }
-        .prompt-line { display: flex; align-items: center; gap: 8px; }
-        .prompt-symbol { color: var(--green); font-weight: bold; }
-        #shell-input {
-            background: transparent;
-            border: none;
-            color: var(--text);
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.95rem;
-            width: 100%;
-            outline: none;
-        }
-
-        /* Download Grid */
-        h2 { text-align: center; font-size: 2rem; margin-bottom: 24px; }
-        .download-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-        .card {
-            background: var(--card);
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 28px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-        .tag {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--accent);
-            font-size: 0.75rem;
-            font-weight: bold;
-            padding: 3px 10px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-        .card h3 { font-size: 1.4rem; margin-bottom: 8px; }
-        .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+        h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; margin-bottom: 14px; }
+        h1 span { color: var(--accent); }
+        header p { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.1rem; }
+        .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
         .btn {
-            display: inline-block;
-            background: var(--accent);
-            color: #0f172a;
-            font-weight: bold;
-            padding: 12px 20px;
-            border-radius: 8px;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
             text-decoration: none;
             cursor: pointer;
             border: none;
-            font-size: 1rem;
-            transition: background 0.2s;
-            width: 100%;
+            transition: transform 0.15s;
         }
-        .btn:hover { background: var(--accent-hover); color: white; }
-        .btn-required { background: var(--amber); color: #0f172a; }
-        .btn-required:hover { background: #d97706; color: white; }
-
-        #toast {
-            position: fixed; bottom: 20px; right: 20px;
-            background: var(--green); color: #090d16;
-            padding: 12px 20px; border-radius: 8px;
-            font-weight: bold; display: none;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--accent); color: #082f49; }
+        .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+        .container { max-width: 1060px; margin: 0 auto; padding: 45px 20px; }
+        h2 { font-size: 1.8rem; margin-bottom: 8px; text-align: center; }
+        .subtitle { text-align: center; color: var(--muted); margin-bottom: 32px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-bottom: 55px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+        .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.1rem; }
+        .card p { color: var(--muted); font-size: 0.95rem; }
+        .playground { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 55px; }
+        .pg-bar { background: #0f172a; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+        .pg-title { font-weight: 700; color: var(--accent); }
+        .pg-body { display: grid; grid-template-columns: 1fr 1fr; }
+        @media (max-width: 768px) { .pg-body { grid-template-columns: 1fr; } }
+        textarea {
+            width: 100%; min-height: 250px; background: #090d16; color: #e2e8f0;
+            border: none; border-right: 1px solid var(--border); padding: 18px;
+            font-family: 'Consolas', monospace; font-size: 0.95rem; resize: vertical; outline: none;
         }
-        footer { text-align: center; color: var(--muted); padding: 30px; font-size: 0.9rem; border-top: 1px solid #1e293b; }
+        .output { background: #060910; padding: 18px; font-family: 'Consolas', monospace; font-size: 0.95rem; color: var(--green); white-space: pre-wrap; min-height: 250px; }
+        .run-btn { background: var(--green); color: #052e16; padding: 8px 18px; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+        th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #0f172a; color: var(--accent); }
+        code { background: rgba(56, 189, 248, 0.12); color: var(--pink); padding: 2px 7px; border-radius: 5px; font-family: 'Consolas', monospace; }
+        footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+        footer a { color: var(--accent); text-decoration: none; }
     </style>
 </head>
 <body>
-
 <header>
-    <div class="badge">v1.0.0 — Official Release</div>
-    <h1>Vortex IDE</h1>
-    <p>Write, test, and run your custom language effortlessly. Try the live web shell below or download Vortex IDE for Windows!</p>
+    <div class="badge">🚀 Version 2.0 Out Now — Multi-Tab & Single .EXE</div>
+    <h1>Code Simply with <span>Vortex IDE</span></h1>
+    <p>A lightweight, beginner-friendly programming language and custom desktop IDE built from scratch by Harman. Write real apps with popup windows and plain-English commands.</p>
+    <div class="cta-group">
+        <a href="https://github.com" target="_blank" class="btn btn-primary">⬇ Download Vortex IDE V2 (.exe)</a>
+        <a href="https://github.com" target="_blank" class="btn btn-secondary">💻 View on GitHub</a>
+        <a href="https://youtube.com" target="_blank" class="btn btn-secondary">▶ YouTube Tutorials</a>
+    </div>
 </header>
 
 <div class="container">
-    <div class="setup-banner">
-        <span style="font-size: 1.5rem;">⚠️</span>
-        <div>
-            <strong>Installation Note:</strong> Download <u>both</u> <strong>Vortex IDE.exe</strong> and <strong>mylib.py</strong>, and keep them in the same folder so Vortex can run your code properly!
+    <h2>What’s New in Vortex V2</h2>
+    <p class="subtitle">Everything you need to start coding in seconds—no complicated setup required.</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>📑 Multi-Tab Editor</h3>
+            <p>Open, edit, and run multiple <code>.vt</code> files side by side with line numbers and instant keyboard shortcuts.</p>
+        </div>
+        <div class="card">
+            <h3>🎨 Live Syntax Highlighting</h3>
+            <p>Built-in color coding highlights Vortex commands, text strings, numbers, and comments automatically as you type.</p>
+        </div>
+        <div class="card">
+            <h3>⚡ Zero-Setup Runtime</h3>
+            <p>All <code>mylib.py</code> commands load automatically inside Vortex IDE V2—just open the app and start coding.</p>
+        </div>
+        <div class="card">
+            <h3>🪟 Instant GUI Popups</h3>
+            <p>Create interactive dialog boxes, alerts, and user prompts in one line with <code>Ask()</code>, <code>Alert()</code>, and <code>Confirm()</code>.</p>
         </div>
     </div>
 
-    <!-- Interactive Live Shell -->
-    <div class="terminal-window" onclick="document.getElementById('shell-input').focus()">
-        <div class="terminal-header">
-            <div class="dot red"></div>
-            <div class="dot yellow"></div>
-            <div class="dot green"></div>
-            <span class="terminal-title">vortex-shell — Interactive Preview (Type 'help')</span>
+    <h2>Try Vortex Online</h2>
+    <p class="subtitle">Test Vortex commands right in your browser before downloading the desktop IDE!</p>
+
+    <div class="playground">
+        <div class="pg-bar">
+            <span class="pg-title">📄 demo.vt — Interactive Web Sandbox</span>
+            <button class="run-btn" onclick="runVortex()">▶ Run Code</button>
         </div>
-        <div class="terminal-body" id="terminal-output">
-            <div class="output-line" style="color: #38bdf8;">Welcome to Vortex IDE Interactive Shell!</div>
-            <div class="output-line" style="color: #94a3b8;">Type <b>help</b> to see demo commands, or try <b>say "Hello Vortex!"</b></div>
-            <br>
-            <div class="prompt-line" id="input-row">
-                <span class="prompt-symbol">vortex&gt;</span>
-                <input type="text" id="shell-input" autocomplete="off" autofocus placeholder="Type a command...">
-            </div>
+        <div class="pg-body">
+            <textarea id="code-editor" spellcheck="false"># Welcome to the Vortex Web Playground!
+Say("Hello from Vortex IDE V2!")
+Say("Today's Date:", Today())
+
+total = Add(250, 750)
+Say("250 + 750 =", total)
+
+luck = Choose(["Super Lucky!", "Coding Genius!", "Vortex Master!"])
+Say("Your fortune:", Upper(luck))</textarea>
+            <div class="output" id="shell-output">Click "Run Code" to see output here...</div>
         </div>
     </div>
 
-    <!-- Download Section -->
-    <h2>Download Vortex IDE</h2>
-    <div class="download-grid">
-        <div class="card">
-            <div>
-                <span class="tag">Step 1 • Windows App</span>
-                <h3>Vortex IDE.exe</h3>
-                <p>The complete Vortex IDE and language shell executable for Windows 10 &amp; 11.</p>
-            </div>
-            <a href="Vortex IDE.exe" download="Vortex IDE.exe" class="btn" onclick="notifyDownload('Vortex IDE.exe')">Download Vortex IDE.exe</a>
-        </div>
-        <div class="card">
-            <div>
-                <span class="tag" style="background: rgba(251, 191, 36, 0.2); color: #fbbf24;">Step 2 • Required Library</span>
-                <h3>mylib.py</h3>
-                <p>Core runtime library required by Vortex IDE. Place this right next to Vortex IDE.exe.</p>
-            </div>
-            <a href="mylib.zip" download="mylib.py" class="btn btn-required" onclick="notifyDownload('mylib.py')">Download mylib.py</a>
-        </div>
-    </div>
+    <h2>Quick Command Cheat Sheet</h2>
+    <p class="subtitle">Popular built-in commands ready to use inside any <code>.vt</code> file.</p>
+
+    <table>
+        <thead>
+            <tr><th>Command</th><th>What It Does</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>Say(...)</code></td><td>Prints text or numbers to the output shell</td><td><code>Say("Hello World!")</code></td></tr>
+            <tr><td><code>Ask(question)</code></td><td>Opens a popup box asking the user for text</td><td><code>name = Ask("Your name?")</code></td></tr>
+            <tr><td><code>Alert(msg)</code></td><td>Displays a popup message window</td><td><code>Alert("Welcome!")</code></td></tr>
+            <tr><td><code>Confirm(q)</code></td><td>Asks a Yes/No popup question</td><td><code>if Confirm("Continue?"):</code></td></tr>
+            <tr><td><code>Beep(freq, ms)</code></td><td>Plays a custom sound frequency on Windows</td><td><code>Beep(800, 250)</code></td></tr>
+            <tr><td><code>Choose(list)</code></td><td>Picks a random item from a list</td><td><code>Choose(["Yes", "No"])</code></td></tr>
+            <tr><td><code>SaveFile(f, txt)</code></td><td>Saves text directly to a file on your PC</td><td><code>SaveFile("notes.txt", "Hi")</code></td></tr>
+        </tbody>
+    </table>
 </div>
 
-<div id="toast">Starting download...</div>
-
 <footer>
-    Vortex IDE &amp; Language Shell • Built from scratch in Python
+    Built with ❤️ by <strong>Harman</strong> • <a href="https://github.com" target="_blank">GitHub</a> • <a href="https://youtube.com" target="_blank">@Vortex-IDE</a>
 </footer>
 
 <script>
-    const input = document.getElementById('shell-input');
-    const output = document.getElementById('terminal-output');
-    const inputRow = document.getElementById('input-row');
+function runVortex() {
+    const code = document.getElementById("code-editor").value;
+    const out = document.getElementById("shell-output");
+    let logs = [];
+    const vars = {};
 
-    function printLine(text, color = '#f8fafc') {
-        const div = document.createElement('div');
-        div.className = 'output-line';
-        div.style.color = color;
-        div.textContent = text;
-        output.insertBefore(div, inputRow);
-        output.scrollTop = output.scrollHeight;
+    const helpers = {
+        Today: () => new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }),
+        Now: () => new Date().toLocaleTimeString(),
+        Upper: (s) => String(s).toUpperCase(),
+        Lower: (s) => String(s).toLowerCase(),
+        Add: (...nums) => nums.reduce((a, b) => Number(a) + Number(b), 0),
+        Sub: (a, b) => Number(a) - Number(b),
+        Mul: (a, b) => Number(a) * Number(b),
+        Div: (a, b) => Number(b) === 0 ? "Cannot divide by zero!" : Number(a) / Number(b),
+        Square: (a) => Number(a) * Number(a),
+        Pick: (low, high) => Math.floor(Math.random() * (high - low + 1)) + low,
+        Choose: (arr) => arr[Math.floor(Math.random() * arr.length)]
+    };
+
+    function splitArgs(str) {
+        const res = [];
+        let cur = "", inQuotes = false, quoteChar = "", depth = 0;
+        for (let ch of str) {
+            if ((ch === '"' || ch === "'") && !inQuotes) { inQuotes = true; quoteChar = ch; cur += ch; }
+            else if (ch === quoteChar && inQuotes) { inQuotes = false; cur += ch; }
+            else if (!inQuotes && (ch === '(' || ch === '[')) { depth++; cur += ch; }
+            else if (!inQuotes && (ch === ')' || ch === ']')) { depth--; cur += ch; }
+            else if (!inQuotes && depth === 0 && ch === ',') { res.push(cur.trim()); cur = ""; }
+            else { cur += ch; }
+        }
+        if (cur.trim()) res.push(cur.trim());
+        return res;
     }
 
-    function runCommand(cmd) {
-        const trimmed = cmd.trim();
-        printLine(`vortex> ${trimmed}`, '#4ade80');
-
-        if (!trimmed) return;
-
-        if (trimmed === 'help') {
-            printLine('Available demo commands:', '#38bdf8');
-            printLine('  say <text>     - Prints text (e.g. say Hello!)');
-            printLine('  calc <math>    - Solves math (e.g. calc 15 * 4)');
-            printLine('  random <max>   - Picks a random number from 1 to max');
-            printLine('  clear          - Clears the terminal screen');
-        } else if (trimmed === 'clear') {
-            document.querySelectorAll('.output-line').forEach(el => el.remove());
-        } else if (trimmed.startsWith('say ')) {
-            const msg = trimmed.slice(4).replace(/^["']|["']$/g, '');
-            printLine(msg);
-        } else if (trimmed.startsWith('calc ')) {
-            try {
-                const expr = trimmed.slice(5).replace(/[^0-9+\-*/(). ]/g, '');
-                printLine('Result: ' + eval(expr), '#fbbf24');
-            } catch {
-                printLine('Syntax Error: Invalid math expression.', '#ef4444');
+    function evalExpr(expr) {
+        expr = expr.trim();
+        if ((expr.startsWith('"') && expr.endsWith('"')) || (expr.startsWith("'") && expr.endsWith("'"))) return expr.slice(1, -1);
+        if (!isNaN(expr) && expr !== "") return Number(expr);
+        if (expr in vars) return vars[expr];
+        const fnMatch = expr.match(/^([A-Za-z_]\w*)\((.*)\)$/);
+        if (fnMatch) {
+            const fnName = fnMatch[1], rawArgs = fnMatch[2].trim();
+            if (fnName === "Ask") return prompt(evalExpr(rawArgs)) || "";
+            if (fnName === "Choose") {
+                const listMatch = rawArgs.match(/^\[(.*)\]$/);
+                if (listMatch) return helpers.Choose(listMatch[1].split(",").map(evalExpr));
             }
-        } else if (trimmed.startsWith('random ')) {
-            const max = parseInt(trimmed.slice(7)) || 6;
-            printLine('Random roll: ' + (Math.floor(Math.random() * max) + 1), '#c084fc');
-        } else {
-            printLine(`Unknown command: '${trimmed}'. Type 'help' for commands.`, '#ef4444');
+            if (fnName in helpers) return helpers[fnName](...(rawArgs ? splitArgs(rawArgs).map(evalExpr) : []));
         }
+        return expr;
     }
 
-    input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            runCommand(input.value);
-            input.value = '';
+    try {
+        for (let rawLine of code.split("\n")) {
+            const line = rawLine.trim();
+            if (!line || line.startsWith("#")) continue;
+            if (line.startsWith("Say(") && line.endsWith(")")) logs.push(splitArgs(line.slice(4, -1)).map(evalExpr).join(" "));
+            else if (line.startsWith("Alert(") && line.endsWith(")")) alert(evalExpr(line.slice(6, -1)));
+            else if (line.includes("=") && !line.startsWith("if ")) {
+                const idx = line.indexOf("=");
+                vars[line.slice(0, idx).trim()] = evalExpr(line.slice(idx + 1).trim());
+            }
         }
-    });
-
-    function notifyDownload(file) {
-        const toast = document.getElementById('toast');
-        toast.textContent = `Downloading ${file}...`;
-        toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 3500);
+        out.style.color = "#22c55e";
+        out.textContent = logs.length ? logs.join("\n") : "Done! (No text printed)";
+    } catch (err) {
+        out.style.color = "#ef4444";
+        out.textContent = "Error: " + err.message;
     }
+}
 </script>
-
 </body>
 </html>
