@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex IDE V2 — Beginner-Friendly Programming Language</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --card: #131c31;
+            --border: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --green: #22c55e;
+            --pink: #f472b6;
+            --amber: #fb923c;
+            --red: #ef4444;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: radial-gradient(circle at top, #172554 0%, var(--bg) 70%);
+            text-align: center;
+            padding: 65px 20px 50px;
+            border-bottom: 1px solid var(--border);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; margin-bottom: 14px; }
+        h1 span { color: var(--accent); }
+        header p { max-width: 650px; margin: 0 auto 28px; color: var(--muted); font-size: 1.1rem; }
+        .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s, background 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--accent); color: #082f49; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { border-color: var(--accent); }
+        .container { max-width: 1080px; margin: 0 auto; padding: 45px 20px; }
+        h2 { font-size: 1.8rem; margin-bottom: 8px; text-align: center; }
+        .subtitle { text-align: center; color: var(--muted); margin-bottom: 32px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-bottom: 55px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+        .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.1rem; }
+        .card p { color: var(--muted); font-size: 0.95rem; }
+
+        /* Playground */
+        .playground {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 55px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+        }
+        .pg-bar {
+            background: #0f172a;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .pg-title { font-weight: 700; color: var(--accent); }
+        .pg-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .preset-select {
+            background: #1e293b;
+            color: var(--text);
+            border: 1px solid #334155;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .run-btn {
+            background: var(--green);
+            color: #052e16;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        .run-btn:hover { filter: brightness(1.1); }
+        .clear-btn {
+            background: #334155;
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        .pg-body { display: grid; grid-template-columns: 1fr 1fr; }
+        @media (max-width: 768px) { .pg-body { grid-template-columns: 1fr; } }
+        textarea {
+            width: 100%;
+            min-height: 310px;
+            background: #090d16;
+            color: #e2e8f0;
+            border: none;
+            border-right: 1px solid var(--border);
+            padding: 18px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+        }
+        .output {
+            background: #060910;
+            padding: 18px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--green);
+            white-space: pre-wrap;
+            min-height: 310px;
+            overflow-y: auto;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #0f172a; color: var(--accent); }
+        code {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--pink);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+        }
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">🚀 Version 2.0 — Custom |...| &amp; &lt;...&gt; Syntax + Multi-Tab IDE</div>
+    <h1>Code Simply with <span>Vortex IDE</span></h1>
+    <p>A lightweight, beginner-friendly programming language and custom desktop IDE built by Harman. Write real apps with popup windows, sound synthesis, and plain-English commands.</p>
+    <div class="cta-group">
+        <button onclick="forceDownload('https://raw.githubusercontent.com/lalwaniharman10yr/vortex-ide/main/Vortex%20IDE.exe', 'Vortex IDE.exe')" class="btn btn-primary">⬇ Download Vortex IDE (.exe)</button>
+        <button onclick="forceDownload('https://raw.githubusercontent.com/lalwaniharman10yr/vortex-ide/main/mylib.py', 'mylib.py')" class="btn btn-secondary">⬇ Download mylib.py</button>
+    </div>
+</header>
+
+<div class="container">
+    <h2>What’s New in Vortex V2</h2>
+    <p class="subtitle">Authentic Vortex syntax with multi-tab editing and hardware support.</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>⚡ Signature Vortex Syntax</h3>
+            <p>Call commands with pipes <code>Say |&lt;Hello&gt;|</code>, wrap text in <code>&lt;...&gt;</code>, and write multi-line blocks inside <code>&lt;&lt;&lt; ... &gt;&gt;&gt;</code>.</p>
+        </div>
+        <div class="card">
+            <h3>📑 Multi-Tab Editor</h3>
+            <p>Open, edit, and run multiple <code>.vt</code> files side by side with line numbers and instant keyboard shortcuts.</p>
+        </div>
+        <div class="card">
+            <h3>🎨 Live Syntax Highlighting</h3>
+            <p>Built-in color coding highlights Vortex commands, <code>&lt;strings&gt;</code>, numbers, and comments automatically as you type.</p>
+        </div>
+        <div class="card">
+            <h3>🔌 Raspberry Pi Pico W Ready</h3>
+            <p>Upload <code>.vt</code> programs directly to your Pico W or communicate two-way over USB serial.</p>
+        </div>
+    </div>
+
+    <h2>Try Vortex Online</h2>
+    <p class="subtitle">Full browser interpreter supporting <code>Put</code>, <code>Take_what</code>, <code>|...|</code>, <code>&lt;...&gt;</code>, <code>&lt;&lt;&lt;...&gt;&gt;&gt;</code>, <code>if/else</code>, and <code>forever</code>!</p>
+
+    <div class="playground">
+        <div class="pg-bar">
+            <span class="pg-title">📄 demo.vt — Interactive Vortex V2 Sandbox</span>
+            <div class="pg-controls">
+                <select id="preset-picker" class="preset-select" onchange="loadPreset()">
+                    <option value="welcome">Example 1: Welcome &amp; Math</option>
+                    <option value="magic8">Example 2: Magic 8-Ball Popups</option>
+                    <option value="logic">Example 3: Blocks (&lt;&lt;&lt;&gt;&gt;&gt;) &amp; Logic</option>
+                    <option value="sound">Example 4: Musical Beep Synth</option>
+                </select>
+                <button class="run-btn" onclick="runVortex()">▶ Run Code</button>
+                <button class="clear-btn" onclick="clearOutput()">Clear</button>
+            </div>
+        </div>
+        <div class="pg-body">
+            <textarea id="code-editor" spellcheck="false"># Welcome to Vortex IDE V2!
+Put |<mylib>|
+
+mylib.Say |<Hello from Vortex V2!>|
+mylib.Say |<Today's Date:>, mylib.Today |||
+
+total = mylib.Add |3527, 64782|
+mylib.Say |<3527 + 64782 =>, total|
+
+luck = mylib.Choose |[<Super Lucky!>, <Coding Genius!>, <Vortex Master!>]|
+mylib.Say |<Your fortune:>, mylib.Upper |luck||</textarea>
+            <div class="output" id="shell-output">Click "Run Code" to execute your .vt script...</div>
+        </div>
+    </div>
+
+    <h2>Quick Command Cheat Sheet</h2>
+    <p class="subtitle">Import <code>mylib</code> using <code>Put |&lt;mylib&gt;|</code> or <code>Take_what |&lt;mylib&gt;, &lt;Command&gt;|</code> first.</p>
+
+    <table>
+        <thead>
+            <tr><th>Command</th><th>What It Does</th><th>Vortex Syntax Example</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>Put |&lt;mylib&gt;|</code></td><td>Imports the entire core Vortex library</td><td><code>Put |&lt;mylib&gt;|</code></td></tr>
+            <tr><td><code>Take_what |...|</code></td><td>Imports a single command from <code>mylib</code></td><td><code>Take_what |&lt;mylib&gt;, &lt;Say&gt;|</code></td></tr>
+            <tr><td><code>Say |...|</code></td><td>Prints text, numbers, or variables to shell</td><td><code>mylib.Say |&lt;Hi&gt;, name|</code></td></tr>
+            <tr><td><code>Ask |&lt;q&gt;|</code></td><td>Opens a popup input box for text</td><td><code>name = mylib.Ask |&lt;Name?&gt;|</code></td></tr>
+            <tr><td><code>Alert |&lt;msg&gt;|</code></td><td>Displays a popup alert dialog</td><td><code>mylib.Alert |&lt;Welcome!&gt;|</code></td></tr>
+            <tr><td><code>Confirm |&lt;q&gt;|</code></td><td>Opens a Yes/No confirmation box</td><td><code>ok = mylib.Confirm |&lt;Continue?&gt;|</code></td></tr>
+            <tr><td><code>Beep |freq, ms|</code></td><td>Plays a musical tone at <code>freq</code> Hz</td><td><code>mylib.Beep |880, 250|</code></td></tr>
+            <tr><td><code>happens_then |...|</code></td><td>Runs a <code>&lt;&lt;&lt; ... &gt;&gt;&gt;</code> block if values match</td><td><code>mylib.happens_then |x, &lt;yes&gt;, &lt;&lt;&lt; ... &gt;&gt;&gt;|</code></td></tr>
+            <tr><td><code>forever |...|</code></td><td>Loops a <code>&lt;&lt;&lt; ... &gt;&gt;&gt;</code> block while variable is True</td><td><code>mylib.forever |&lt;run&gt;, &lt;&lt;&lt; ... &gt;&gt;&gt;|</code></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<footer>
+    Built by <strong>Harman</strong> • Vortex IDE V2
+</footer>
+
+<script>
+const PRESETS = {
+    welcome: `# Welcome to Vortex IDE V2!
+Put |<mylib>|
+
+mylib.Say |<Hello from Vortex V2!>|
+mylib.Say |<Today's Date:>, mylib.Today |||
+
+total = mylib.Add |3527, 64782|
+mylib.Say |<3527 + 64782 =>, total|
+
+luck = mylib.Choose |[<Super Lucky!>, <Coding Genius!>, <Vortex Master!>]|
+mylib.Say |<Your fortune:>, mylib.Upper |luck||`,
+
+    magic8: `# Magic 8-Ball using Take_what!
+Take_what |<mylib>, <Ask>|
+Take_what |<mylib>, <Alert>|
+Take_what |<mylib>, <Choose>|
+Take_what |<mylib>, <Say>|
+
+name = Ask |<What is your name?>|
+Alert |<Welcome to Vortex, > + name + <!>|
+
+question = Ask |<Ask the Magic 8-Ball a yes/no question:>|
+answer = Choose |[<Yes, definitely!>, <No way!>, <Ask again later...>, <100% yes!>]|
+
+Alert |<Question: > + question + < | Answer: > + answer|
+Say |name, <asked:>, question, < -> >, answer|`,
+
+    logic: `# Multi-line <<< ... >>> blocks, <>, and if/else!
+Put |<mylib>|
+
+status = <ready>
+empty_str = <>
+
+mylib.happens_then |status, <ready>, <<<
+    mylib.Say |<System is READY!>|
+    mylib.Say |<Empty check passed:>, empty_str == <>|
+>>>|
+
+count = 1
+running = True
+mylib.forever |<running>, <<<
+    mylib.Say |<Loop step:>, count|
+    count = count + 1
+    if count > 3:
+        running = False
+>>>|`,
+
+    sound: `# Play a 3-note victory melody right in your browser!
+Put |<mylib>|
+
+mylib.Say |<Playing Victory Melody...>|
+mylib.Beep |523, 180|
+mylib.Beep |659, 180|
+mylib.Beep |784, 350|
+mylib.Say |<Done!>|`
+};
+
+function loadPreset() {
+    const key = document.getElementById("preset-picker").value;
+    document.getElementById("code-editor").value = PRESETS[key];
+}
+
+function clearOutput() {
+    document.getElementById("shell-output").textContent = "";
+}
+
+async function forceDownload(url, filename) {
+    try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Download failed");
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+    } catch (e) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    }
+}
+
+// Browser WebAudio synthesizer for Beep |freq, ms|
+function playBrowserBeep(freq = 800, durationMs = 250) {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = Number(freq) || 800;
+        gain.gain.value = 0.15;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => {
+            osc.stop();
+            ctx.close();
+        }, Number(durationMs) || 250);
+    } catch (e) {}
+}
+
+function runVortex() {
+    const rawCode = document.getElementById("code-editor").value;
+    const out = document.getElementById("shell-output");
+    const logs = [];
+    const virtualFiles = {};
+    const vars = { True: true, False: false, None: null };
+    let mylibLoaded = false;
+    const takenCommands = new Set();
+
+    function requireCmd(name) {
+        if (!mylibLoaded && !takenCommands.has(name)) {
+            throw new Error(`NameError: name '${name}' is not defined. Did you forget Put |<mylib>| or Take_what |<mylib>, <${name}>|?`);
+        }
+    }
+
+    const mylib = {
+        Say: (...args) => logs.push(args.map(v => v === null ? "None" : String(v)).join(" ")),
+        Alert: (msg) => alert(String(msg)),
+        Warn: (msg) => alert("⚠️ Vortex Warning: " + String(msg)),
+        Error: (msg) => alert("❌ Vortex Error: " + String(msg)),
+        Confirm: (q) => confirm(String(q)),
+        Ask: (q) => {
+            const ans = prompt(String(q));
+            return ans === null ? "" : ans;
+        },
+        AskNum: (q) => {
+            const ans = prompt(String(q));
+            const num = parseInt(ans, 10);
+            return isNaN(num) ? 0 : num;
+        },
+        Beep: (freq = 800, ms = 250) => playBrowserBeep(freq, ms),
+        Today: () => new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }),
+        Now: () => new Date().toLocaleTimeString(),
+        Upper: (s) => String(s).toUpperCase(),
+        Lower: (s) => String(s).toLowerCase(),
+        Length: (x) => (x && x.length !== undefined ? x.length : 0),
+        Join: (arr, sep = " ") => Array.isArray(arr) ? arr.join(String(sep)) : String(arr),
+        Add: (...nums) => nums.reduce((a, b) => Number(a) + Number(b), 0),
+        Sub: (a, b) => Number(a) - Number(b),
+        Subtract: (a, b) => Number(a) - Number(b),
+        Mul: (a, b) => Number(a) * Number(b),
+        Div: (a, b) => {
+            if (Number(b) === 0) {
+                alert("⚠️ Vortex Warning: Cannot divide by zero!");
+                return 0;
+            }
+            return Number(a) / Number(b);
+        },
+        Power: (a, b) => Math.pow(Number(a), Number(b)),
+        Square: (a) => Number(a) * Number(a),
+        Pick: (low, high) => Math.floor(Math.random() * (Number(high) - Number(low) + 1)) + Number(low),
+        int_choose: (high) => Math.floor(Math.random() * Number(high)) + 1,
+        Choose: (arr) => Array.isArray(arr) && arr.length ? arr[Math.floor(Math.random() * arr.length)] : "",
+        SaveFile: (fname, txt) => {
+            virtualFiles[String(fname)] = String(txt);
+            logs.push(`Saved to ${fname}!`);
+        },
+        AppendFile: (fname, txt) => {
+            virtualFiles[String(fname)] = (virtualFiles[String(fname)] || "") + String(txt) + "\n";
+            logs.push(`Added line to ${fname}!`);
+        },
+        ReadFile: (fname) => {
+            if (!(String(fname) in virtualFiles)) {
+                alert(`⚠️ Vortex Warning: Could not find file: ${fname}`);
+                return "";
+            }
+            return virtualFiles[String(fname)];
+        },
+        OpenWeb: (url) => {
+            let clean = String(url).replace(/,/g, ".");
+            if (!clean.startsWith("http://") && !clean.startsWith("https://")) clean = "https://" + clean;
+            window.open(clean, "_blank");
+        },
+        happens_then: (cond, req, blockCode) => {
+            if (cond === req) executeBlock(blockCode);
+        },
+        forever: (varName, blockCode) => {
+            let guard = 0;
+            while (Boolean(vars[String(varName)])) {
+                executeBlock(blockCode);
+                guard++;
+                if (guard > 500) {
+                    logs.push("[Stopped after 500 iterations in browser sandbox]");
+                    break;
+                }
+            }
+        }
+    };
+
+    // Extract <<< ... >>> blocks into placeholders before line parsing
+    const blocks = [];
+    function preprocess(src) {
+        let s = src.replace(/<<<([\s\S]*?)>>>/g, (_, inner) => {
+            const idx = blocks.length;
+            blocks.push(inner);
+            return `__BLOCK_${idx}__`;
+        });
+        return s;
+    }
+
+    // Split top-level comma arguments respecting <...>, "...", [...], and |...|
+    function splitTopArgs(str) {
+        const res = [];
+        let cur = "";
+        let inQuote = null;
+        let angleDepth = 0;
+        let pipeOpen = false;
+        let bracketDepth = 0;
+        let parenDepth = 0;
+
+        for (let i = 0; i < str.length; i++) {
+            const ch = str[i];
+            if (inQuote) {
+                cur += ch;
+                if (ch === inQuote && str[i - 1] !== "\\") inQuote = null;
+                continue;
+            }
+            if (ch === '"' || ch === "'") {
+                inQuote = ch;
+                cur += ch;
+            } else if (ch === "<") {
+                angleDepth++;
+                cur += ch;
+            } else if (ch === ">" && angleDepth > 0) {
+                angleDepth--;
+                cur += ch;
+            } else if (ch === "[") {
+                bracketDepth++;
+                cur += ch;
+            } else if (ch === "]") {
+                bracketDepth--;
+                cur += ch;
+            } else if (ch === "(") {
+                parenDepth++;
+                cur += ch;
+            } else if (ch === ")") {
+                parenDepth--;
+                cur += ch;
+            } else if (ch === "|" && angleDepth === 0) {
+                pipeOpen = !pipeOpen;
+                cur += ch;
+            } else if (ch === "," && angleDepth === 0 && !pipeOpen && bracketDepth === 0 && parenDepth === 0) {
+                res.push(cur.trim());
+                cur = "";
+            } else {
+                cur += ch;
+            }
+        }
+        if (cur.trim() !== "") res.push(cur.trim());
+        return res;
+    }
+
+    // Split top-level binary operators (+, -, *, /, ==, !=, <, >, <=, >=)
+    function splitTopOp(expr, ops) {
+        let inQuote = null;
+        let angleDepth = 0;
+        let pipeOpen = false;
+        let bracketDepth = 0;
+        let parenDepth = 0;
+
+        for (let i = 0; i < expr.length; i++) {
+            const ch = expr[i];
+            if (inQuote) {
+                if (ch === inQuote && expr[i - 1] !== "\\") inQuote = null;
+                continue;
+            }
+            if (ch === '"' || ch === "'") inQuote = ch;
+            else if (ch === "<" && i + 1 < expr.length && expr[i + 1] !== " " && expr[i + 1] !== "=") angleDepth++;
+            else if (ch === ">" && angleDepth > 0) angleDepth--;
+            else if (ch === "[") bracketDepth++;
+            else if (ch === "]") bracketDepth--;
+            else if (ch === "(") parenDepth++;
+            else if (ch === ")") parenDepth--;
+            else if (ch === "|" && angleDepth === 0) pipeOpen = !pipeOpen;
+
+            if (!inQuote && angleDepth === 0 && !pipeOpen && bracketDepth === 0 && parenDepth === 0) {
+                for (const op of ops) {
+                    if (expr.slice(i, i + op.length) === op) {
+                        // Avoid matching single '<' or '>' when part of '<=' or '>='
+                        if ((op === "<" || op === ">") && expr[i + 1] === "=") continue;
+                        const left = expr.slice(0, i).trim();
+                        const right = expr.slice(i + op.length).trim();
+                        if (left !== "" && right !== "") {
+                            return { op, left, right };
+                        }
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    function evalExpr(expr) {
+        expr = expr.trim();
+        if (expr === "") return "";
+        if (expr === "<>") return "";
+
+        // Block placeholder
+        const blkMatch = expr.match(/^__BLOCK_(\d+)__$/);
+        if (blkMatch) return blocks[Number(blkMatch[1])];
+
+        // Comparison operators
+        const cmp = splitTopOp(expr, ["==", "!=", "<=", ">=", "<", ">"]);
+        if (cmp) {
+            const l = evalExpr(cmp.left);
+            const r = evalExpr(cmp.right);
+            if (cmp.op === "==") return l === r;
+            if (cmp.op === "!=") return l !== r;
+            if (cmp.op === "<=") return l <= r;
+            if (cmp.op === ">=") return l >= r;
+            if (cmp.op === "<") return l < r;
+            if (cmp.op === ">") return l > r;
+        }
+
+        // Addition / String concatenation / Subtraction
+        const addSub = splitTopOp(expr, ["+", "-"]);
+        if (addSub) {
+            const l = evalExpr(addSub.left);
+            const r = evalExpr(addSub.right);
+            if (addSub.op === "+") {
+                return (typeof l === "string" || typeof r === "string") ? String(l) + String(r) : Number(l) + Number(r);
+            }
+            return Number(l) - Number(r);
+        }
+
+        // Multiplication / Division
+        const mulDiv = splitTopOp(expr, ["*", "/"]);
+        if (mulDiv) {
+            const l = Number(evalExpr(mulDiv.left));
+            const r = Number(evalExpr(mulDiv.right));
+            return mulDiv.op === "*" ? l * r : l / r;
+        }
+
+        // Angle-bracket string <...>
+        if (expr.startsWith("<") && expr.endsWith(">") && !expr.slice(1, -1).includes("<") && !expr.slice(1, -1).includes(">")) {
+            return expr.slice(1, -1);
+        }
+
+        // Quoted string "..." or '...'
+        if ((expr.startsWith('"') && expr.endsWith('"')) || (expr.startsWith("'") && expr.endsWith("'"))) {
+            return expr.slice(1, -1);
+        }
+
+        // List [...]
+        if (expr.startsWith("[") && expr.endsWith("]")) {
+            const inner = expr.slice(1, -1).trim();
+            return inner === "" ? [] : splitTopArgs(inner).map(evalExpr);
+        }
+
+        // Number literal
+        if (!isNaN(expr)) return Number(expr);
+
+        // Vortex pipe call: Command |args| or mylib.Command |args|
+        const pipeMatch = expr.match(/^([A-Za-z_][\w\.]*)\s*\|([\s\S]*)\|$/);
+        if (pipeMatch) {
+            return callFunction(pipeMatch[1], pipeMatch[2]);
+        }
+
+        // Standard parentheses call: Command(args) or mylib.Command(args)
+        const parenMatch = expr.match(/^([A-Za-z_][\w\.]*)\(([\s\S]*)\)$/);
+        if (parenMatch) {
+            return callFunction(parenMatch[1], parenMatch[2]);
+        }
+
+        // Variable lookup
+        if (expr in vars) return vars[expr];
+
+        throw new Error(`NameError: name '${expr}' is not defined`);
+    }
+
+    function callFunction(fnFullName, rawArgs) {
+        const args = rawArgs.trim() === "" ? [] : splitTopArgs(rawArgs).map(evalExpr);
+
+        if (fnFullName === "Put") {
+            if (args[0] === "mylib") {
+                mylibLoaded = true;
+                return null;
+            }
+            throw new Error(`ModuleNotFoundError: No module named '${args[0]}'`);
+        }
+
+        if (fnFullName === "Take_what") {
+            if (args[0] === "mylib" && args[1] in mylib) {
+                takenCommands.add(args[1]);
+                return null;
+            }
+            throw new Error(`ImportError: cannot import name '${args[1]}' from '${args[0]}'`);
+        }
+
+        if (fnFullName.startsWith("mylib.")) {
+            if (!mylibLoaded) {
+                throw new Error("NameError: name 'mylib' is not defined. Add Put |<mylib>| at the top!");
+            }
+            const method = fnFullName.slice(6);
+            if (!(method in mylib)) {
+                throw new Error(`AttributeError: module 'mylib' has no command '${method}'`);
+            }
+            return mylib[method](...args);
+        }
+
+        if (fnFullName in mylib) {
+            requireCmd(fnFullName);
+            return mylib[fnFullName](...args);
+        }
+
+        throw new Error(`NameError: command '${fnFullName}' is not defined`);
+    }
+
+    function getIndent(line) {
+        let count = 0;
+        while (count < line.length && line[count] === " ") count++;
+        return count;
+    }
+
+    function executeBlock(codeText) {
+        const processed = preprocess(codeText);
+        const rawLines = processed.split("\n");
+        const lines = [];
+        for (const rl of rawLines) {
+            const stripped = rl.replace(/\r$/, "");
+            const trimmed = stripped.trim();
+            if (!trimmed || trimmed.startsWith("#")) continue;
+            lines.push({ indent: getIndent(stripped), text: trimmed });
+        }
+
+        let i = 0;
+        while (i < lines.length) {
+            const { indent, text } = lines[i];
+
+            // Handle if / else blocks
+            if (text.startsWith("if ") && text.endsWith(":")) {
+                const condExpr = text.slice(3, -1).trim();
+                const condVal = Boolean(evalExpr(condExpr));
+
+                const ifBody = [];
+                i++;
+                while (i < lines.length && lines[i].indent > indent) {
+                    ifBody.push(" ".repeat(lines[i].indent - indent - 4 > 0 ? lines[i].indent - indent - 4 : 0) + lines[i].text);
+                    i++;
+                }
+
+                const elseBody = [];
+                if (i < lines.length && lines[i].indent === indent && lines[i].text === "else:") {
+                    i++;
+                    while (i < lines.length && lines[i].indent > indent) {
+                        elseBody.push(" ".repeat(lines[i].indent - indent - 4 > 0 ? lines[i].indent - indent - 4 : 0) + lines[i].text);
+                        i++;
+                    }
+                }
+
+                if (condVal) {
+                    executeBlock(ifBody.join("\n"));
+                } else if (elseBody.length > 0) {
+                    executeBlock(elseBody.join("\n"));
+                }
+                continue;
+            }
+
+            // Variable assignment (single '=' not part of '==', '!=', '<=', '>=')
+            const assignMatch = text.match(/^([A-Za-z_]\w*)\s*=\s*(?!=)(.+)$/);
+            if (assignMatch) {
+                vars[assignMatch[1]] = evalExpr(assignMatch[2]);
+                i++;
+                continue;
+            }
+
+            // Standalone expression / command call
+            evalExpr(text);
+            i++;
+        }
+    }
+
+    try {
+        executeBlock(rawCode);
+        out.style.color = "#22c55e";
+        out.textContent = logs.length > 0 ? logs.join("\n") : "Done! (No text printed)";
+    } catch (err) {
+        out.style.color = "#ef4444";
+        out.textContent = err.message;
+    }
+}
+</script>
+</body>
+</html>
